@@ -69,7 +69,7 @@ describe('Converter', function () {
     it.skip('should accept temp directory with whitespaces');*/
     it('should start one conversion factory and return a object which describes the factories (pid, ...)', function (done) {
       converter.init({factories : 1, startFactory : true, tempPath : tempPath}, function (factories) {
-        var _nbFactories = 0;
+        var _nbFactories;
         var _cachePathRegex = new RegExp(tempPath);
         _nbFactories = Object.keys(factories).length;
         helper.assert(_nbFactories, 1);
@@ -91,7 +91,7 @@ describe('Converter', function () {
         tempPath       : tempPath
       };
       converter.init(_customOptions, function (factories) {
-        var _nbFactories = 0;
+        var _nbFactories;
         var _cachePathRegex = new RegExp(tempPath);
         _nbFactories = Object.keys(factories).length;
         helper.assert(_nbFactories, 3);
