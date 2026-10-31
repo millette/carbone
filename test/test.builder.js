@@ -1,5 +1,4 @@
 var assert = require('assert');
-var carbone = require('../lib/index');
 var input = require('../lib/input');
 var builder = require('../lib/builder');
 var helper = require('../lib/helper');

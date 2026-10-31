@@ -145,7 +145,6 @@ describe('Converter', function () {
         var _bufferSmallImage = fs.readFileSync(bufferSmallImagePath);
         assert.strictEqual(err, null);
         helper.assert(_bufferSmallImage.slice(0, 3).toString('hex'), _magicNumberJPG);
-        var _outputPathBig = path.join(tempPath, 'output186.jpg');
         done();
       });
     });
@@ -158,7 +157,6 @@ describe('Converter', function () {
         assert.strictEqual(err, null);
         var _bufferLowQuality = fs.readFileSync(bufferLowQualityPath);
         helper.assert(_bufferLowQuality.slice(0, 3).toString('hex'), _magicNumberJPG);
-        var _outputPathMax = path.join(tempPath, 'output212.jpg');
         done();
       });
     });
@@ -171,7 +169,6 @@ describe('Converter', function () {
         assert.strictEqual(err, null);
         var _bufferNotCompressed = fs.readFileSync(bufferNotCompressed);
         helper.assert(_bufferNotCompressed.slice(0, 8).toString('hex'), _magicNumberPNG);
-        var _outputCompressed = path.join(tempPath, 'output235.png');
         done();
       });
     });

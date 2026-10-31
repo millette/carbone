@@ -1690,7 +1690,7 @@ function convXML (xml) {
  * @param {String} xml xml to parse
  * @param {Function} cb callback function
  */
-function callFindMarkers(xml, cb) {
+function callFindMarkers (xml, cb) {
   xml = parser.removeXMLInsideMarkers(xml);
   return parser.findMarkers(xml, cb);
 }
