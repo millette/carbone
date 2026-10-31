@@ -52,12 +52,6 @@ jobs:
         run: |
           sudo apt-get install -y libxinerama1 libfontconfig1 libdbus-glib-1-2 libcairo2 libcups2 libglu1-mesa libsm6
 
-      # darwin: sudo systemsetup -settimezone Europe/Paris
-      # win: tzutil /s Europe/Paris
-      - name: Set Timezone for testing
-        run: |
-          sudo timedatectl set-timezone Europe/Paris
-
       # Performance tips #2
       # https://github.com/actions/cache
       # Here is a complex example which use dpkg to list all installed deps: https://stackoverflow.com/questions/59269850/caching-apt-packages-in-github-actions-workflow
