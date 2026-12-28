@@ -53,9 +53,9 @@ function or (d, value) {
  */
 function _updateCondition (isAndOperator, currentConditionState, newValue) {
   if (isAndOperator === true) {
-    return currentConditionState = currentConditionState && newValue;
+    return currentConditionState && newValue;
   }
-  return currentConditionState = currentConditionState || newValue;
+  return currentConditionState || newValue;
 }
 
 /**

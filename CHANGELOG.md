@@ -1,4 +1,8 @@
 
+### Unreleased
+  - Fix: LibreOffice does not leave its sockets (`OSL_PIPE_*`) in `/tmp` anymore. Carbone stops it with SIGTERM, then SIGKILL if it is still running after 500 ms.
+    If LibreOffice hangs and must be killed, its own socket (`OSL_PIPE_*_SingleOfficeIPC_*`) is still left.
+
 ### v3.5.6
   - Release June 12th 2024
   - Fix: removed the possibility of prototype pollution in formatters. This can only occur if the parent NodeJS application has the same security issue. CVSS:3.0/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H.

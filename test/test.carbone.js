@@ -254,14 +254,16 @@ describe('Carbone', function () {
     });
     it('should not be able to inject code with prototype pollution of formatters', function (done) {
       const _injectedCode = 'a;process.exit.call`-1`;//';
+      // eslint-disable-next-line dot-notation
       new Object()['__proto__'][_injectedCode] = 1;
+      // eslint-disable-next-line dot-notation
       Object.defineProperty(new Object()['__proto__'], _injectedCode, {
-        enumerable:false, // otherwhise it crashes elsewhere in the code (each time there is a loop on object)
+        enumerable : false, // otherwhise it crashes elsewhere in the code (each time there is a loop on object)
       });
       const _xml = '<xml> {d.age:'+_injectedCode+'(3)} </xml>';
       const _data = { age : '1' };
       carbone.renderXML(_xml, _data, function (err, result) {
-        helper.assert(err+'', 'Error: Formatter \"a;process.exit.call`-1`;//\" does not exist. Do you mean \"and\"?');
+        helper.assert(err+'', 'Error: Formatter "a;process.exit.call`-1`;//" does not exist. Do you mean "and"?');
         helper.assert(result, null);
         done();
       });
@@ -1491,7 +1493,7 @@ describe('Carbone', function () {
       it('should accept non-alphanumeric characters in variable names', function (done) {
         var data = {
           o           : { id : 2 },
-          'r🚀cket'   : { id : 3 },
+          'r🚀cket'    : { id : 3 },
           'qu\\\'ote' : { id : 4 },
           报道          : { id : 5 },
           'qu\'ote'   : { id : 6 }
@@ -1505,7 +1507,7 @@ describe('Carbone', function () {
       it('should accept non-alphanumeric characters in arrays', function (done) {
         var data = [{
           o           : { id : 2 },
-          'r🚀cket'   : { id : 3 },
+          'r🚀cket'    : { id : 3 },
           'qu\\\'ote' : { id : 4 },
           报道          : { id : 5 },
           'qu\'ote'   : { id : 6 }
@@ -1519,7 +1521,7 @@ describe('Carbone', function () {
       it('should accept non-alphanumeric characters in arrays conditions', function (done) {
         var data = [{
           o           : { id : 2, 'i💎d' : 200, 'i\\\'d' : 2000 },
-          'r🚀cket'   : { id : 3, 'i💎d' : 300, 'i\\\'d' : 3000 },
+          'r🚀cket'    : { id : 3, 'i💎d' : 300, 'i\\\'d' : 3000 },
           'qu\\\'ote' : { id : 4, 'i💎d' : 400, 'i\\\'d' : 4000 },
           报道          : { id : 5, 'i💎d' : 500, 'i\\\'d' : 5000 },
           'qu"ote'    : { id : 6, 'i💎d' : 600, 'i"d' : 600 },
@@ -1527,7 +1529,7 @@ describe('Carbone', function () {
         },
         {
           o           : { id : 12, 'i💎d' : 1200, 'i\\\'d' : 1200 },
-          'r🚀cket'   : { id : 13, 'i💎d' : 1300, 'i\\\'d' : 1300 },
+          'r🚀cket'    : { id : 13, 'i💎d' : 1300, 'i\\\'d' : 1300 },
           'qu\\\'ote' : { id : 14, 'i💎d' : 1400, 'i\\\'d' : 1400 },
           报道          : { id : 15, 'i💎d' : 1500, 'i\\\'d' : 1500 },
           'qu"ote'    : { id : 16, 'i💎d' : 1600, 'i"d' : 1600 },
