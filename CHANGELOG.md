@@ -1,5 +1,8 @@
 
-### Unreleased
+### v3.5.7
+  - Release December 28th 2026. Fork published as `@waglo-private/carbone`, on a private registry only
+  - Support LibreOffice 26.8. Node 26 or later is required
+  - Update yauzl to 3.4.0: fixes unzip hanging on Node 26
   - Fix: LibreOffice does not leave its sockets (`OSL_PIPE_*`) in `/tmp` anymore. Carbone stops it with SIGTERM, then SIGKILL if it is still running after 500 ms.
     If LibreOffice hangs and must be killed, its own socket (`OSL_PIPE_*_SingleOfficeIPC_*`) is still left.
 
