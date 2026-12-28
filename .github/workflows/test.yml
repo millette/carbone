@@ -4,7 +4,9 @@ on:
   # triggers https://docs.github.com/en/actions/learn-github-actions/workflow-syntax-for-github-actions
   # Manual trigger
   workflow_dispatch:
-  # Automatic trigger
+  # Automatic triggers
+  push:
+    branches: [ master ]
   pull_request:
     branches: [ master, main, enterprise-edition-master ]
     # trigger the workflow only when the pull request title change, or someone is assigned
@@ -36,14 +38,14 @@ jobs:
     name: Node on Ubuntu-24.04
     steps:
       # Checkout source code of the project
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Performance tips #1
       # Cache NodeJS and project NPM dependencies using a hash of package-lock.json as the invalidation key
       # https://docs.github.com/en/actions/advanced-guides/caching-dependencies-to-speed-up-workflows
       # https://github.com/actions/setup-node
       - name: Setup node using cache (faster)
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
       
@@ -57,7 +59,7 @@ jobs:
       # Here is a complex example which use dpkg to list all installed deps: https://stackoverflow.com/questions/59269850/caching-apt-packages-in-github-actions-workflow
       - name: Install Libreoffice using cache
         id: libreoffice-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             /opt/libreoffice**
@@ -95,7 +97,7 @@ jobs:
     timeout-minutes: 10
     steps:
     - name: Checkout the code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: nodejsscan scan
       id: njsscan
       uses: ajinabraham/njsscan-action@master
