@@ -1,6 +1,7 @@
 
 ### Unreleased (fork)
   - Based on the official v3.9.2
+  - Find LibreOffice installed by the Debian and Ubuntu packages (`/usr/lib/libreoffice/program`), after the versions in `/opt` and before the `PATH`
   - Fix: LibreOffice does not leave its sockets (`OSL_PIPE_*`) in `/tmp` anymore. Carbone stops it with SIGTERM, then SIGKILL if it is still running after 500 ms.
     If LibreOffice hangs and must be killed, its own socket (`OSL_PIPE_*_SingleOfficeIPC_*`) is still left.
 

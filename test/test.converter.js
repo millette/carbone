@@ -119,6 +119,29 @@ describe('Converter', function () {
     });
   });
 
+  describe('LibreOffice detection', function () {
+    it('should find LibreOffice installed by a Debian package even if it is not in the PATH', function (done) {
+      var _debianPath = '/usr/lib/libreoffice/program/soffice.bin';
+      // The versions installed in /opt are used first
+      var _hasOptVersion = process.platform === 'linux' && fs.readdirSync('/opt').some(name => /^libreoffice\d+\.\d+$/.test(name));
+      if (process.platform !== 'linux' || fs.existsSync(_debianPath) === false || _hasOptVersion === true) {
+        return this.skip();
+      }
+      var _script = `
+        const converter = require(${JSON.stringify(path.resolve(__dirname, '../lib/converter'))});
+        converter.init({ factories : 1, startFactory : true, tempPath : ${JSON.stringify(tempPath)} }, function (factories) {
+          require('fs').writeSync(1, factories[0].officeThread.spawnfile);
+          process.exit();
+        });`;
+      var _env = Object.assign({}, process.env, { PATH : '/usr/bin:/bin' });
+      execFile(process.execPath, ['-e', _script], { env : _env, timeout : 30000 }, function (err, stdout) {
+        assert.equal(err, null);
+        assert.equal(stdout, _debianPath);
+        done();
+      });
+    });
+  });
+
   describe('exit', function () {
     // LibreOffice creates two sockets: the one Carbone asks for, and its own (SingleOfficeIPC)
     // Only list the sockets of the given process: other LibreOffice may be running
