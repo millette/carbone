@@ -1,5 +1,6 @@
 
-### Unreleased (fork)
+### v3.9.2-waglo.1
+  - Release December 29th 2026. Fork published as `@waglo-private/carbone`, on a private registry only
   - Based on the official v3.9.2
   - Find LibreOffice installed by the Debian and Ubuntu packages (`/usr/lib/libreoffice/program`), after the versions in `/opt` and before the `PATH`
   - Fix: LibreOffice does not leave its sockets (`OSL_PIPE_*`) in `/tmp` anymore. Carbone stops it with SIGTERM, then SIGKILL if it is still running after 500 ms.
